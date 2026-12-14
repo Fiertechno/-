@@ -6,19 +6,25 @@
   <meta name="theme-color" content="#0f766e">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>ئەرشیفی پۆستەکانی مامۆستا هەڵۆ حەمە ڕەشید</title>
+  <title>ئەرشیفی پۆستەکان</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@400;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
     :root {
       --primary: #0f766e;
-      --primary-dark: #115e59;
-      --bg: #f1f5f9;
+      --primary-grad: linear-gradient(135deg, #0d9488 0%, #115e59 100%);
+      --bg: #f8fafc;
       --card: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --accent: #f0fdfa;
+      --accent-soft: #f0fdfa;
+    }
+
+    body.theme-qarajawa {
+      --primary: #1d4ed8;
+      --primary-grad: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+      --accent-soft: #eff6ff;
     }
 
     * {
@@ -32,32 +38,63 @@
       font-family: 'Vazirmatn', 'Noto Naskh Arabic', sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      padding-bottom: 50px;
+      padding-bottom: 60px;
+      transition: background-color 0.25s ease;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: var(--primary-grad);
       color: white;
       padding: 14px 16px 16px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-      border-bottom-left-radius: 20px;
-      border-bottom-right-radius: 20px;
+      box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.22);
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      transition: background 0.3s ease;
+    }
+
+    .source-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      gap: 4px;
+    }
+
+    .source-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .source-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
     .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       gap: 8px;
     }
 
     .header-top h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-size: 1.12rem;
+      font-weight: 800;
     }
 
     .top-actions {
@@ -67,22 +104,23 @@
     }
 
     .stats-badge {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       padding: 4px 10px;
       border-radius: 20px;
       font-size: 0.78rem;
+      font-weight: 600;
       white-space: nowrap;
     }
 
     .ai-btn {
-      background: #fef08a;
-      color: #854d0e;
+      background: #fde047;
+      color: #713f12;
       border: none;
       padding: 5px 10px;
       border-radius: 20px;
       font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -98,12 +136,13 @@
       width: 100%;
       padding: 11px 40px 11px 36px;
       border: none;
-      border-radius: 12px;
+      border-radius: 14px;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       background: #ffffff;
       color: var(--text);
       outline: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
     .search-icon {
@@ -127,22 +166,23 @@
       display: none;
     }
 
-    /* فلتەرەکان */
     .filters {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 2px;
+      scrollbar-width: none;
     }
+    .filters::-webkit-scrollbar { display: none; }
 
     .filter-chip {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.16);
       color: white;
       border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 5px 12px;
       border-radius: 20px;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.2s;
@@ -151,29 +191,6 @@
     .filter-chip.active {
       background: white;
       color: var(--primary);
-      font-weight: 700;
-    }
-
-    .upload-area {
-      max-width: 600px;
-      margin: 24px auto;
-      padding: 20px 16px;
-      text-align: center;
-      background: white;
-      border-radius: 16px;
-      border: 2px dashed #cbd5e1;
-      display: none;
-    }
-
-    .upload-btn {
-      display: inline-block;
-      background: var(--primary);
-      color: white;
-      padding: 12px 24px;
-      border-radius: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 10px;
     }
 
     .container {
@@ -182,13 +199,36 @@
       padding: 0 12px;
     }
 
+    .upload-area {
+      margin: 20px 0;
+      padding: 20px 16px;
+      text-align: center;
+      background: white;
+      border-radius: 18px;
+      border: 2px dashed #cbd5e1;
+      display: none;
+    }
+
+    .upload-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 10px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
     .post-card {
       background: var(--card);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 16px;
       margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
       border: 1px solid var(--border);
+      contain: content;
     }
 
     .post-header {
@@ -211,9 +251,9 @@
     .post-number {
       font-size: 0.78rem;
       color: var(--primary);
-      font-weight: 700;
-      background: var(--accent);
-      padding: 3px 9px;
+      font-weight: 800;
+      background: var(--accent-soft);
+      padding: 3px 10px;
       border-radius: 8px;
     }
 
@@ -244,18 +284,18 @@
       padding: 6px 13px;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.83rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 5px;
       white-space: nowrap;
-      transition: all 0.2s;
+      transition: transform 0.15s, background 0.2s;
     }
 
     .copy-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
     .copy-btn.copied {
@@ -264,19 +304,12 @@
       border-color: var(--primary);
     }
 
-    .load-more {
-      width: 100%;
-      padding: 14px;
-      background: white;
-      border: 2px solid var(--primary);
-      color: var(--primary);
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 8px;
-      display: none;
+    .scroll-sentinel {
+      height: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 10px;
     }
 
     .toast {
@@ -284,13 +317,14 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(100px);
-      background: #1e293b;
+      background: #0f172a;
       color: white;
       padding: 10px 22px;
       border-radius: 30px;
       font-size: 0.88rem;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
-      transition: transform 0.3s ease;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 999;
       text-align: center;
     }
@@ -303,22 +337,27 @@
 <body>
 
   <header>
+    <div class="source-switcher">
+      <button class="source-btn active" id="btnHalo" onclick="switchSource('halo')">مامۆستا هەڵۆ</button>
+      <button class="source-btn" id="btnQarajawa" onclick="switchSource('qarajawa')">قەرەجاوا</button>
+    </div>
+
     <div class="header-top">
-      <h1>📚 ئەرشیفی پۆستەکانی مامۆستا هەڵۆ حەمە ڕەشید</h1>
+      <h1 id="pageTitle">ئەرشیفی پۆستەکانی مامۆستا هەڵۆ</h1>
       <div class="top-actions">
-        <button class="ai-btn" onclick="copySamplesForAI()" title="کۆپیکردنی ١٥ نموونە بۆ فێرکردنی AI">🤖 نموونە بۆ AI</button>
+        <button class="ai-btn" onclick="copySamplesForAI()">🤖 نموونە بۆ AI</button>
         <span class="stats-badge" id="statsBadge">بارکردن...</span>
       </div>
     </div>
 
     <div class="search-box">
       <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="گەڕان لەپۆستەکانی شێخدا ...">
+      <input type="text" id="searchInput" placeholder="گەڕان لە ناو پۆستەکاندا...">
       <button class="clear-btn" id="clearBtn" onclick="clearSearch()">✕</button>
     </div>
 
     <div class="filters">
-      <button class="filter-chip active" data-filter="textOnly" onclick="setFilter('textOnly', this)">📝 تەنها نووسراوەکان (بێ لینک)</button>
+      <button class="filter-chip active" data-filter="textOnly" onclick="setFilter('textOnly', this)">📝 تەنها نووسراوەکان</button>
       <button class="filter-chip" data-filter="long" onclick="setFilter('long', this)">📖 پۆستە درێژەکان</button>
       <button class="filter-chip" data-filter="all" onclick="setFilter('all', this)">🗂️ هەمووی</button>
     </div>
@@ -326,114 +365,133 @@
 
   <div class="container">
     <div class="upload-area" id="uploadArea">
-      <p style="color: var(--muted); font-size: 0.92rem;">فایلەکە خۆکارانە نەدۆزرایەوە، دەتوانیت فایلی <b>XML</b> یان <b>JSON</b> لێرەوە هەڵبژێریت:</p>
+      <p style="color: var(--muted); font-size: 0.92rem;" id="uploadMsg">فایلەکە نەدۆزرایەوە، دەتوانیت لێرەوە هەڵیبژێریت:</p>
       <label class="upload-btn">
-        📂 هەڵبژاردنی فایل
+        📂 هەڵبژاردنی فایل (XML / JSON)
         <input type="file" id="fileInput" accept=".xml,.json" style="display: none;">
       </label>
     </div>
   </div>
 
   <main class="container" id="postsContainer"></main>
+  <div class="scroll-sentinel" id="sentinel"></div>
 
-  <div class="container">
-    <button class="load-more" id="loadMoreBtn" onclick="renderMore()">پۆستی زیاتر ببینە ⬇️</button>
-  </div>
-
-  <div class="toast" id="toast">✅ پۆستەکە کۆپی کرا!</div>
+  <div class="toast" id="toast">✅ کۆپی کرا!</div>
 
   <script>
-    // ناوی ئەو فایلەی لە گیتهەب بەرزی دەکەیتەوە
-    const DEFAULT_FILE = './dataset_facebook-posts-scraper_2026-12-14_22-00-36-835.xml';
+    const SOURCES = {
+      halo: {
+        title: 'ئەرشیفی پۆستەکانی مامۆستا هەڵۆ',
+        file: './dataset_facebook-posts-scraper_2026-12-14_22-00-36-835.xml',
+        theme: ''
+      },
+      qarajawa: {
+        title: 'ئەرشیفی پۆستەکانی قەرەجاوا',
+        file: './dataset_facebook-posts-scraper_2026-12-14_21-36-34-216.xml',
+        theme: 'theme-qarajawa'
+      }
+    };
 
+    const cache = {};
+    let currentSource = 'halo';
     let allPosts = [];
     let filteredPosts = [];
     let currentFilter = 'textOnly';
-    let currentIndex = 0;
-    const BATCH_SIZE = 999999;
+    let renderedCount = 0;
+    const CHUNK_SIZE = 70;
 
-    // شیکردنەوەی فایلی XML (Apify Facebook Scraper)
-    function parseXMLPosts(xmlText) {
-      const parser = new DOMParser();
-      const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
-      const items = xmlDoc.querySelectorAll('items > item');
-      const extracted = [];
-
+    function parseXML(raw) {
+      const doc = new DOMParser().parseFromString(raw, 'text/xml');
+      const items = doc.querySelectorAll('items > item');
+      const list = [];
       items.forEach(item => {
-        // وەرگرتنی تەنها <text> ی ڕاستەوخۆی پۆستەکە (نەک کۆمێنتەکان)
-        let postText = '';
-        let postDate = '';
-        let likes = '';
-
+        let text = '', date = '', likes = '';
         for (const child of item.children) {
-          if (child.tagName === 'text') postText = child.textContent.trim();
-          if (child.tagName === 'time') postDate = child.textContent.trim().split('T')[0];
-          if (child.tagName === 'likes') likes = child.textContent.trim();
+          if (child.tagName === 'text') text = child.textContent.trim();
+          else if (child.tagName === 'time') date = child.textContent.trim().split('T')[0];
+          else if (child.tagName === 'likes') likes = child.textContent.trim();
         }
-
-        if (postText.length > 0) {
-          extracted.push({ text: postText, date: postDate, likes: likes });
-        }
+        if (text) list.push({ text, date, likes });
       });
-
-      return extracted;
+      return list;
     }
 
-    // شیکردنەوەی فایلی JSON ئەگەر بەکارهێنرا
-    function parseJSONPosts(data) {
+    function parseJSON(raw) {
+      let data = JSON.parse(raw);
       if (!Array.isArray(data)) {
-        const key = Object.keys(data).find(k => Array.isArray(data[k]));
-        if (key) data = data[key];
+        const k = Object.keys(data).find(key => Array.isArray(data[key]));
+        if (k) data = data[k];
       }
-      return data.map(item => {
-        if (typeof item === 'string') return { text: item.trim(), date: '', likes: '' };
-        if (typeof item === 'object' && item !== null) {
-          const txt = (item.text || item.content || item.post || item.body || '').trim();
-          const dt = item.time ? item.time.split('T')[0] : '';
-          return { text: txt, date: dt, likes: item.likes || '' };
-        }
-        return { text: '', date: '', likes: '' };
-      }).filter(p => p.text.length > 0);
+      return data.map(item => ({
+        text: (typeof item === 'string' ? item : (item.text || item.content || '')).trim(),
+        date: item.time ? item.time.split('T')[0] : '',
+        likes: item.likes || ''
+      })).filter(p => p.text);
     }
 
-    async function init() {
+    function parseAnyContent(rawText) {
+      const trimmed = rawText.trim();
+      if (trimmed.startsWith('<?xml') || trimmed.startsWith('<items')) return parseXML(rawText);
+      return parseJSON(rawText);
+    }
+
+    async function switchSource(sourceKey) {
+      currentSource = sourceKey;
+      const cfg = SOURCES[sourceKey];
+
+      document.body.className = cfg.theme;
+      document.getElementById('pageTitle').textContent = cfg.title;
+      document.title = cfg.title;
+      document.getElementById('btnHalo').classList.toggle('active', sourceKey === 'halo');
+      document.getElementById('btnQarajawa').classList.toggle('active', sourceKey === 'qarajawa');
+      document.getElementById('uploadArea').style.display = 'none';
+
+      if (cache[sourceKey]) {
+        allPosts = cache[sourceKey];
+        applyFilters();
+        return;
+      }
+
+      document.getElementById('statsBadge').textContent = 'بارکردن...';
+      document.getElementById('postsContainer').innerHTML = '';
+
       try {
-        const res = await fetch(DEFAULT_FILE);
-        if (!res.ok) throw new Error('Not found');
+        const res = await fetch(cfg.file);
+        if (!res.ok) throw new Error('File not found');
         const rawText = await res.text();
-        processRawContent(rawText, DEFAULT_FILE);
-      } catch (e) {
+        const parsed = parseAnyContent(rawText);
+        cache[sourceKey] = parsed;
+        allPosts = parsed;
+        applyFilters();
+      } catch (err) {
+        allPosts = [];
+        filteredPosts = [];
         document.getElementById('statsBadge').textContent = '٠ پۆست';
+        document.getElementById('uploadMsg').innerHTML = `فایلی <b>${cfg.title}</b> نەدۆزرایەوە، دەتوانیت بە دەست لێرەوە هەڵیبژێریت:`;
         document.getElementById('uploadArea').style.display = 'block';
       }
-    }
-
-    function processRawContent(rawText, fileName) {
-      if (fileName.toLowerCase().endsWith('.xml') || rawText.trim().startsWith('<')) {
-        allPosts = parseXMLPosts(rawText);
-      } else {
-        allPosts = parseJSONPosts(JSON.parse(rawText));
-      }
-      applyFilters();
     }
 
     document.getElementById('fileInput').addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(event) {
+      reader.onload = function(ev) {
         try {
-          processRawContent(event.target.result, file.name);
+          const parsed = parseAnyContent(ev.target.result);
+          cache[currentSource] = parsed;
+          allPosts = parsed;
           document.getElementById('uploadArea').style.display = 'none';
+          applyFilters();
         } catch (err) {
-          alert('هەڵەیەک لە خوێندنەوەی فایلەکەدا هەیە!');
+          alert('فایلەکە نەخوێنرایەوە!');
         }
       };
       reader.readAsText(file);
     });
 
-    function setFilter(filterType, btn) {
-      currentFilter = filterType;
+    function setFilter(type, btn) {
+      currentFilter = type;
       document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
       applyFilters();
@@ -446,37 +504,39 @@
       filteredPosts = allPosts.filter(item => {
         const t = item.text;
         const isOnlyLink = /^https?:\/\/\S+$/i.test(t);
-
         if (currentFilter === 'textOnly' && isOnlyLink) return false;
-        if (currentFilter === 'long' && (isOnlyLink || t.length < 150)) return false;
+        if (currentFilter === 'long' && (isOnlyLink || t.length < 200)) return false;
         if (q && !t.toLowerCase().includes(q)) return false;
-
         return true;
       });
 
-      currentIndex = 0;
+      renderedCount = 0;
       document.getElementById('postsContainer').innerHTML = '';
       document.getElementById('statsBadge').textContent = `${filteredPosts.length} پۆست`;
-      renderMore();
+      appendNextChunk();
     }
 
-    function renderMore() {
+    function appendNextChunk() {
+      if (renderedCount >= filteredPosts.length) {
+        document.getElementById('sentinel').textContent = filteredPosts.length > 0 ? '— کۆتایی پۆستەکان —' : '';
+        return;
+      }
+
       const container = document.getElementById('postsContainer');
       const query = document.getElementById('searchInput').value.trim();
-      const slice = filteredPosts.slice(currentIndex, currentIndex + BATCH_SIZE);
+      const safeRegex = query ? new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi') : null;
+      const fragment = document.createDocumentFragment();
+      const end = Math.min(renderedCount + CHUNK_SIZE, filteredPosts.length);
 
-      slice.forEach((item, i) => {
-        const idx = currentIndex + i;
+      for (let i = renderedCount; i < end; i++) {
+        const item = filteredPosts[i];
         const card = document.createElement('div');
         card.className = 'post-card';
 
-        let displayHTML = escapeHTML(item.text);
-        if (query) {
-          const safeQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          displayHTML = displayHTML.replace(new RegExp(`(${safeQuery})`, 'gi'), '<mark>$1</mark>');
-        }
+        let htmlText = escapeHTML(item.text);
+        if (safeRegex) htmlText = htmlText.replace(safeRegex, '<mark>$1</mark>');
 
-        const metaInfo = [
+        const meta = [
           item.date ? `📅 ${item.date}` : '',
           item.likes ? `❤️ ${item.likes}` : ''
         ].filter(Boolean).join(' • ');
@@ -484,22 +544,25 @@
         card.innerHTML = `
           <div class="post-header">
             <div class="post-meta">
-              <span class="post-number">#${idx + 1}</span>
-              ${metaInfo ? `<span class="post-date">${metaInfo}</span>` : ''}
+              <span class="post-number">#${i + 1}</span>
+              ${meta ? `<span class="post-date">${meta}</span>` : ''}
             </div>
-            <button class="copy-btn" onclick="copyText(this, ${idx})">
-              <span>📋</span> کۆپیکردن
-            </button>
+            <button class="copy-btn" onclick="copyText(this, ${i})">📋 کۆپیکردن</button>
           </div>
-          <div class="post-content">${displayHTML}</div>
+          <div class="post-content">${htmlText}</div>
         `;
-        container.appendChild(card);
-      });
+        fragment.appendChild(card);
+      }
 
-      currentIndex += BATCH_SIZE;
-      document.getElementById('loadMoreBtn').style.display =
-        currentIndex < filteredPosts.length ? 'block' : 'none';
+      container.appendChild(fragment);
+      renderedCount = end;
+      document.getElementById('sentinel').textContent = renderedCount < filteredPosts.length ? 'بارکردنی زیاتر...' : '— کۆتایی پۆستەکان —';
     }
+
+    const observer = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) appendNextChunk();
+    }, { rootMargin: '500px' });
+    observer.observe(document.getElementById('sentinel'));
 
     document.getElementById('searchInput').addEventListener('input', applyFilters);
 
@@ -508,36 +571,35 @@
       applyFilters();
     }
 
-    function copyText(btn, index) {
-      const text = filteredPosts[index].text;
-      navigator.clipboard.writeText(text).then(() => {
+    function copyText(btn, idx) {
+      navigator.clipboard.writeText(filteredPosts[idx].text).then(() => {
         btn.classList.add('copied');
-        btn.innerHTML = '<span>✅</span> کۆپی کرا';
+        btn.textContent = '✅ کۆپی کرا';
         showToast('✅ دەقی پۆستەکە کۆپی کرا!');
         setTimeout(() => {
           btn.classList.remove('copied');
-          btn.innerHTML = '<span>📋</span> کۆپیکردن';
-        }, 2000);
+          btn.textContent = '📋 کۆپیکردن';
+        }, 1800);
       });
     }
 
-    // هەڵبژاردنی ١٥ پۆستی دەوڵەمەند و بێ لینک بۆ ناردن بۆ AI
     function copySamplesForAI() {
-      const richPosts = allPosts
+      const samples = allPosts
         .map(p => p.text)
-        .filter(t => !/^https?:\/\//i.test(t) && t.length >= 120 && t.length <= 1200)
+        .filter(t => !/^https?:\/\//i.test(t) && t.length >= 120 && t.length <= 1500)
         .slice(0, 15);
 
-      if (richPosts.length === 0) {
+      if (!samples.length) {
         showToast('⚠️ سەرەتا فایلەکە بار بکە');
         return;
       }
 
-      const promptText = `ئەم ${richPosts.length} پۆستە نموونەی شێوازی نووسینی منن. تکایە بە وردی شیکارییان بۆ بکە و یاسا و دەستوورێکی پوخت (لە ٣٠٠ وشە زیاتر نەبێت) بۆ شێوازی داڕشتن، تۆن، وشەسازی و نیشانەکانی خاڵبەندییان دابڕێژە:\n\n` +
-        richPosts.map((p, i) => `--- پۆستی ${i + 1} ---\n${p}`).join('\n\n');
+      const sourceTitle = SOURCES[currentSource].title;
+      const prompt = `ئەم ${samples.length} پۆستە لە (${sourceTitle}) وەرگیراون. تکایە بە وردی شیکارییان بۆ بکە و یاسا و دەستوورێکی پوخت (لە ٣٠٠ وشە زیاتر نەبێت) بۆ شێوازی داڕشتن، تۆن، وشەسازی و نیشانەکانی خاڵبەندییان دابڕێژە:\n\n` +
+        samples.map((p, i) => `--- نموونەی ${i + 1} ---\n${p}`).join('\n\n');
 
-      navigator.clipboard.writeText(promptText).then(() => {
-        showToast(`🤖 ${richPosts.length} نموونە لەگەڵ پرۆمپت کۆپی کران! بچۆ ناو چاتێک و Paste بکە`);
+      navigator.clipboard.writeText(prompt).then(() => {
+        showToast(`🤖 ${samples.length} نموونەی (${sourceTitle}) کۆپی کران!`);
       });
     }
 
@@ -545,7 +607,7 @@
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2800);
+      setTimeout(() => toast.classList.remove('show'), 2600);
     }
 
     function escapeHTML(str) {
@@ -554,7 +616,7 @@
       }[tag]));
     }
 
-    init();
+    switchSource('halo');
   </script>
 </body>
 </html>
